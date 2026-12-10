@@ -1,0 +1,20 @@
+MongoDB setup for Campus Lost & Found
+
+Connection string: mongodb://localhost:27017/
+Database: campus_lost_found
+Collection: LostFoundItems
+
+Before running the application:
+1. Install MongoDB Community Server on this computer if it is not installed.
+2. Start the MongoDB Server Windows service (usually named MongoDB).
+3. Open the solution in Visual Studio.
+4. Restore NuGet packages if Visual Studio asks.
+5. Build > Rebuild Solution, then press Start.
+
+The application checks the local MongoDB server at startup. If the server is
+not running, the application still opens and displays a connection warning.
+The database and collection are created automatically by MongoDB when the
+first report is saved.
+
+Report Lost and Report Found already call ItemStore.Add(item), and Item Log
+reads ItemStore.GetAll(); these use DatabaseConnection.Database.
